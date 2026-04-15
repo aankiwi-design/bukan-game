@@ -1,0 +1,10 @@
+node_modules/.cache
+.next
+.git
+README.md
+.env.local
+.env.development
+test-api.http
+.vscode
+*.log
+.DS_Store

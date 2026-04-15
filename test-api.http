@@ -1,0 +1,50 @@
+### Variable
+@baseUrl = http://localhost:3000
+@apiUrl = {{baseUrl}}/api
+
+### Register
+POST {{apiUrl}}/register
+Content-Type: application/json
+
+{
+  "email": "test@cyro.com",
+  "password": "12345678",
+  "name": "Test Cyro"
+}
+
+### Login (via NextAuth)
+POST {{baseUrl}}/api/auth/callback/credentials
+Content-Type: application/json
+
+{
+  "email": "test@cyro.com",
+  "password": "12345678",
+  "redirect": false
+}
+
+### Chat - New Session
+POST {{apiUrl}}/chat
+Content-Type: application/json
+
+{
+  "message": "Halo Cyro, lu siapa?"
+}
+
+### Chat - Continue Session
+POST {{apiUrl}}/chat
+Content-Type: application/json
+
+{
+  "message": "Ajarin aku coding React dong",
+  "sessionId": "{{session_id}}",
+  "aiSessionId": "{{ai_session_id}}"
+}
+
+### Get All Sessions
+GET {{apiUrl}}/sessions
+
+### Get Session Detail
+GET {{apiUrl}}/sessions/{{session_id}}
+
+### Delete Session
+DELETE {{apiUrl}}/sessions/{{session_id}}
